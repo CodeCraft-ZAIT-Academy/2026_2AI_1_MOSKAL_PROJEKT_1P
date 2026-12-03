@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="sk" data-default="light">
 <head>
   <meta charset="UTF-8">
+  <script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Služby | Nexsus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +27,7 @@
           <li><a href="cennik.html">Cenník</a></li>
           <li><a href="galeria.html">Galéria</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
+          <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Prepnúť režim"></button></li>
         </ul>
       </nav>
     </div>
@@ -132,6 +139,6 @@
 
   <footer class="footer">
   </footer>
-
+<script src="theme.js"></script>
 </body>
 </html>

@@ -1,21 +1,67 @@
+/* ==========================================
+   style.css: základ pre všetky stránky
+   Farby sú v premenných, režim sa prepína
+   atribútom data-theme na <html>.
+   ========================================== */
+
+/* TMAVÝ režim (predvolený) */
+:root {
+  --bg: #000;
+  --text: #fff;
+  --muted: #999;
+  --heading: #fff;
+  --accent: #8ea6ff;
+  --btn: #17338a;
+  --btn-hover: #2848b0;
+  --header-bg: #111;
+  --logo: #fff;
+  --menu: #ddd;
+  --menu-hover: #fff;
+  --line: #222;
+  --line-strong: #333;
+  --shadow: rgba(255, 255, 255, .05);
+}
+
+/* SVETLÝ režim: ak ho vybral používateľ, alebo ak je to predvolené pre podstránku */
+html[data-theme="light"],
+html[data-default="light"]:not([data-theme]) {
+  --bg: #fff;
+  --text: #222;
+  --muted: #666;
+  --heading: #0b1f4d;
+  --accent: #0b1f4d;
+  --btn: #0b1f4d;
+  --btn-hover: #17338a;
+  --header-bg: #fff;
+  --logo: #0b1f4d;
+  --menu: #444;
+  --menu-hover: #0b1f4d;
+  --line: #e3e6ec;
+  --line-strong: #c5ccd8;
+  --shadow: rgba(0, 0, 0, .06);
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: "Open Sans", sans-serif;
-  color: #fff;
-  background: #000;
+  color: var(--text);
+  background: var(--bg);
   line-height: 1.6;
+  transition: background .3s, color .3s;
 }
 
 a { text-decoration: none; }
 
-/* HLAVIČKA (biela) */
+/* HLAVIČKA */
 .header {
-  background: #fff;
+  background: var(--header-bg);
+  box-shadow: 0 2px 12px var(--shadow);
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: background .3s;
 }
 .header-inner {
   max-width: 1100px;
@@ -27,27 +73,54 @@ a { text-decoration: none; }
   align-items: center;
 }
 .logo {
-  color: #0b1f4d;
+  color: var(--logo);
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: .15em;
 }
 .menu {
   display: flex;
+  align-items: center;
   gap: 1.6rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .menu a {
-  color: #444;
+  color: var(--menu);
   font-weight: 600;
   font-size: .95rem;
+  padding: .3rem 0;
+  border-bottom: 2px solid transparent;
   transition: color .2s;
 }
-.menu a:hover { color: #0b1f4d; }
+.menu a:hover { color: var(--menu-hover); }
+.menu a.active {
+  color: var(--menu-hover);
+  border-bottom-color: var(--menu-hover);
+}
 
-/* HERO (fotka na celú šírku) */
+/* TLAČIDLO NA PREPÍNANIE REŽIMU */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--menu);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.theme-toggle:hover {
+  color: var(--menu-hover);
+  border-color: var(--menu-hover);
+}
+
+/* HERO (fotka + tmavý filter) */
 .hero {
   position: relative;
   min-height: 660px;
@@ -56,6 +129,7 @@ a { text-decoration: none; }
   justify-content: center;
   text-align: center;
   background-color: #222;
+  color: #fff;               /* text v hero je vždy biely */
   overflow: hidden;
 }
 .hero-img {
@@ -66,7 +140,17 @@ a { text-decoration: none; }
   object-fit: cover;
   object-position: center;
 }
-.hero-content { padding: 1rem; }
+.hero::after {               /* tmavý filter nad fotkou */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;                /* nad filtrom */
+  padding: 1rem;
+}
 .hero h1 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.6rem);
@@ -80,18 +164,20 @@ a { text-decoration: none; }
   text-transform: uppercase;
   font-weight: 700;
 }
+
+/* TLAČIDLO */
 .btn {
   display: inline-block;
   padding: .8rem 1.6rem;
-  background: #0b1f4d;
+  background: var(--btn);
   color: #fff;
   font-weight: 700;
   text-transform: uppercase;
   transition: background .2s;
 }
-.btn:hover { background: #17338a; }
+.btn:hover { background: var(--btn-hover); }
 
-/* ČIERNA SEKCIA S TEXTOM */
+/* SEKCIA S TEXTOM */
 .intro {
   max-width: 1000px;
   margin: 0 auto;
@@ -102,6 +188,7 @@ a { text-decoration: none; }
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   text-transform: uppercase;
   margin: 0 0 2rem;
+  color: var(--heading);
 }
 .intro p { font-size: 1.1rem; margin: 0 0 1.2rem; }
 
@@ -109,17 +196,10 @@ a { text-decoration: none; }
 .footer {
   text-align: center;
   padding: 1.5rem;
-  color: #999;
-  border-top: 1px solid #222;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
 .footer p { margin: 0; }
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, .55);
-}
 
 /* MOBIL */
 @media (max-width: 700px) {
