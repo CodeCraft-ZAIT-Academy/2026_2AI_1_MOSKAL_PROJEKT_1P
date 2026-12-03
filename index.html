@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="sk" data-default="light">
+<html lang="sk">
 <head>
   <meta charset="UTF-8">
   <script>
-  try {
-    var t = localStorage.getItem('theme');
-    if (t) document.documentElement.dataset.theme = t;
-  } catch (e) {}
-</script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nexsus | Detailing štúdio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,12 +18,12 @@
 
   <header class="header">
     <div class="header-inner">
-      <a class="logo" href="index.html">NEXUS CAR </a>
+      <a class="logo" href="index.html">NEXUS CAR</a>
       <nav>
         <ul class="menu">
-          <li><a href="index.html">Domov</a></li>
+          <li><a href="index.html" class="active">Domov</a></li>
           <li><a href="sluzby.html">Služby</a></li>
-          <li><a href="cennik.html">Cenník</a></li>
+          
           <li><a href="galeria.html">Galéria</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
           <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Prepnúť režim"></button></li>
@@ -34,24 +34,96 @@
 
   <main>
 
-    <section class="hero">
-  <img class="hero-img" src="https://lexusenthusiast.com/images/weblog/18-08-15-lexus-lfa-monterey-gallery-1.jpg" alt="Lexus LFA">
-
-  <div class="hero-content">
     
-  </div>
-</section>
+    <section class="hero">
+      <img class="hero-img" src="https://lexusenthusiast.com/images/weblog/18-08-15-lexus-lfa-monterey-gallery-1.jpg" alt="Lexus LFA">
 
+      <div class="hero-content">
+        <h1>Detailing na najvyššej úrovni</h1>
+        <h2>Staráme sa o vaše autá</h2>
+        <a class="btn" href="kontakt.html">Objednať termín</a>
+      </div>
+    </section>
+
+    
     <section class="intro">
-      
-      
+      <h2>Detailing štúdio Nexus</h2>
+      <p><strong>Detailing</strong> je dôkladná starostlivosť o auto zvonku aj zvnútra: od ručného umytia cez čistenie interiéru až po leštenie a ochranu laku.</p>
+      <p>Na každé auto si vyhradíme čas, ktorý potrebuje, a pracujeme s dôrazom na každý detail.</p>
+    </section>
+
+    
+    <section class="home-section">
+      <h2>Naše hlavné služby</h2>
+      <div class="featured">
+        <article>
+          <h3>Ručné umytie</h3>
+          <p>Predumytie, aktívna pena a metóda dvoch vedier. Umyjeme aj disky a podbehy.</p>
+          <span class="featured-price">od 20 €</span>
+        </article>
+        <article>
+          <h3>Keramická ochrana</h3>
+          <p>Lak odpudzuje vodu a špinu a ľahšie sa umýva. Ochrana vydrží 1 až 3 roky.</p>
+          <span class="featured-price">od 250 €</span>
+        </article>
+        <article>
+          <h3>Kompletný detailing</h3>
+          <p>Celý interiér aj exteriér v jednom balíku, od umytia až po záverečnú kontrolu.</p>
+          <span class="featured-price">od 150 €</span>
+        </article>
+      </div>
+      <p class="more"><a href="sluzby.html">Všetky služby &rarr;</a></p>
+    </section>
+
+    
+    <section class="home-section">
+      <h2>Prečo Nexus</h2>
+      <div class="why">
+        <div>
+          <p class="big">2 vedrá</p>
+          <p>Jedno na čistú vodu, druhé na špinavú. Piesok z karosérie sa nevracia na lak.</p>
+        </div>
+        <div>
+          <p class="big">0 kief</p>
+          <p>Auto umývame mikrovláknom, nie strojom. Kefy zanechávajú na laku jemné škrabance.</p>
+        </div>
+        <div>
+          <p class="big">pH neutrál</p>
+          <p>Šampón, ktorý nerozpúšťa vosk ani plasty.</p>
+        </div>
+        <div>
+          <p class="big">1 auto</p>
+          <p>Na vozidle pracujeme naraz len jedno, aby sme nič nepreskakovali.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="maszaujem">
+      <h2>Auto čaká na umytie?</h2>
+      <p>Napíš nám, ktorú službu chceš a kedy ti to vyhovuje. Ozveme sa do 24 hodín.</p>
+      <a class="btn" href="kontakt.html">Mám záujem</a>
     </section>
 
   </main>
 
   <footer class="footer">
-    
+    <div class="footer-grid">
+      <div>
+        <h4>Nexus</h4>
+        
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p><a href="mailto:info@nexsus.example">info@nexsus.example</a><br>+421 900 000 000</p>
+      </div>
+      <div>
+        <h4>Otvorené</h4>
+        
+      </div>
+    </div>
   </footer>
-<script src="theme.js"></script>
+
+  <script src="theme.js"></script>
 </body>
 </html>
